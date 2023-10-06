@@ -11,7 +11,13 @@ services:
       NEXTCLOUD_ADMIN_USER: "xundaoxd"
       NEXTCLOUD_ADMIN_PASSWORD: "yinchao1@nextcloud"
       SQLITE_DATABASE: "nextcloud"
+    networks:
+      - traefik_proxy
     volumes:
       - /home/xundaoxd/Workdir/portainer-cfg/volumes/nextcloud_data:/var/www/data
     restart: unless-stopped
 
+networks:
+  traefik_proxy:
+    name: traefik_proxy
+    external: true
