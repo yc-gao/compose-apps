@@ -1,0 +1,26 @@
+version: "3"
+
+services:
+  opengrok:
+    image: opengrok/docker:1.7.35
+    labels:
+      - "traefik.http.services.opengrok.loadbalancer.server.port=8080"
+      - "traefik.http.routers.opengrok.rule=Host(`opengrok.local.org`)"
+      - "traefik.http.routers.opengrok.entrypoints=tcp80"
+      - "traefik.http.routers.opengrok.service=opengrok"
+    environment:
+      NOMIRROR: ON
+      SYNC_PERIOD_MINUTES: 0
+      WORKERS: 2
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+    volumes:
+      - /home/xundaoxd/Workdir/opengrok-src:/opengrok/src
+      - opengrok_data:/opengrok/data
+    restart: unless-stopped
+
+volumes:
+  opengrok_data:
+
