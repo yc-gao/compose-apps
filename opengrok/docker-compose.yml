@@ -12,15 +12,17 @@ services:
       NOMIRROR: ON
       SYNC_PERIOD_MINUTES: 0
       WORKERS: 2
-    deploy:
-      resources:
-        limits:
-          cpus: "2"
+    networks:
+      - traefik_proxy
     volumes:
       - /home/xundaoxd/Workdir/portainer-cfg/volumes/opengrok-src:/opengrok/src
       - opengrok_data:/opengrok/data
     restart: unless-stopped
 
+networks:
+  traefik_proxy:
+    name: traefik_proxy
+    external: true
+
 volumes:
   opengrok_data:
-
