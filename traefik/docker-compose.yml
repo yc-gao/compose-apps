@@ -12,6 +12,8 @@ services:
     ports:
       - "80:80"
       - "443:443"
+    networks:
+      - traefik_proxy
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     restart: unless-stopped
@@ -21,5 +23,10 @@ services:
     labels:
       - "traefik.http.routers.whoami.rule=Host(`whoami.local.org`)"
       - "traefik.http.routers.whoami.entrypoints=tcp80"
+    networks:
+      - traefik_proxy
     restart: unless-stopped
 
+networks:
+  traefik_proxy:
+    name: traefik_proxy
