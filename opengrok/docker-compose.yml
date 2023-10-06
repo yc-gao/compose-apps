@@ -17,7 +17,7 @@ services:
         limits:
           cpus: "2"
     volumes:
-      - /home/xundaoxd/Workdir/opengrok-src:/opengrok/src
+      - /home/xundaoxd/Workdir/portainer-cfg/volumes/opengrok-src:/opengrok/src
       - opengrok_data:/opengrok/data
     restart: unless-stopped
 

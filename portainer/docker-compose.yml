@@ -1,0 +1,21 @@
+version: "3"
+
+services:
+  portainer:
+    image: portainer/portainer-ce:latest
+    labels:
+      - "traefik.http.services.portainer.loadbalancer.server.port=9443"
+      - "traefik.http.routers.portainer.rule=Host(`portainer.local.org`)"
+      - "traefik.http.routers.portainer.entrypoints=tcp443"
+      - "traefik.http.routers.portainer.service=portainer"
+    ports:
+      - "8000:8000"
+      - "8443:9443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portainer_data:/data
+    restart: unless-stopped
+
+volumes:
+  portainer_data:
+
