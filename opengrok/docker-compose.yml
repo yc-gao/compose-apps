@@ -15,7 +15,7 @@ services:
     networks:
       - traefik_proxy
     volumes:
-      - /home/xundaoxd/Workdir/portainer-cfg/volumes/opengrok-src:/opengrok/src
+      - opengrok_src:/opengrok/src
       - opengrok_data:/opengrok/data
     restart: unless-stopped
 
@@ -26,3 +26,7 @@ networks:
 
 volumes:
   opengrok_data:
+    name: "opengrok_data"
+  opengrok_src:
+    name: "opengrok_src"
+
