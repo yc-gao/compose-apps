@@ -14,7 +14,8 @@ services:
     networks:
       - traefik_proxy
     volumes:
-      - cifs_volume:/var/www/data
+      - nextcloud_data:/var/www/html/data
+      - cifs_volume:/mnt/nas
     restart: unless-stopped
 
 networks:
@@ -23,9 +24,10 @@ networks:
     external: true
 
 volumes:
+  nextcloud_data:
   cifs_volume:
     driver: local
     driver_opts:
       type: cifs
       device: //127.0.0.1/nas
-      o: username=${SMB_USER},password=${SMB_PASSWD}
+      o: username=${SMB_USER},password=${SMB_PASSWD},uid=33,gid=33
