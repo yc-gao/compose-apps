@@ -13,9 +13,19 @@ services:
       SQLITE_DATABASE: "nextcloud"
     networks:
       - traefik_proxy
+    volumes:
+      - cifs_volume:/var/www/data
     restart: unless-stopped
 
 networks:
   traefik_proxy:
     name: traefik_proxy
     external: true
+
+volumes:
+  cifs_volume:
+    driver: local
+    driver_opts:
+      type: cifs
+      device: //127.0.0.1/nas
+      o: username=${SMB_USER},password=${SMB_PASSWD}
