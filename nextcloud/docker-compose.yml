@@ -8,13 +8,11 @@ services:
       - "traefik.http.routers.nextcloud.entrypoints=tcp80"
     environment:
       NEXTCLOUD_TRUSTED_DOMAINS: "nextcloud.local.org"
-      NEXTCLOUD_ADMIN_USER: "xundaoxd"
-      NEXTCLOUD_ADMIN_PASSWORD: "yinchao1@nextcloud"
+      NEXTCLOUD_ADMIN_USER: "${USER}"
+      NEXTCLOUD_ADMIN_PASSWORD: "${PASSWD}"
       SQLITE_DATABASE: "nextcloud"
     networks:
       - traefik_proxy
-    volumes:
-      - /home/xundaoxd/Workdir/portainer-cfg/volumes/nextcloud_data:/var/www/data
     restart: unless-stopped
 
 networks:
