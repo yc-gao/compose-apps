@@ -1,0 +1,24 @@
+version: "3"
+
+services:
+  coder:
+    image: codercom/code-server
+    labels:
+      - "traefik.http.services.coder.loadbalancer.server.port=8080"
+      - "traefik.http.routers.coder.rule=Host(`coder.local.org`)"
+      - "traefik.http.routers.coder.entrypoints=tcp80"
+      - "traefik.http.routers.coder.service=coder"
+    networks:
+      - traefik_proxy
+    volumes:
+      - coder_data:/home/coder/project
+    restart: unless-stopped
+
+networks:
+  traefik_proxy:
+    name: traefik_proxy
+    external: true
+
+volumes:
+  coder_data:
+
