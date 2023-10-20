@@ -12,7 +12,7 @@ services:
       - traefik_proxy
     volumes:
       - jupyter_data:/home/jovyan
-    command: --NotebookApp.token='${PASSWD}'
+    command: start-notebook.py --NotebookApp.token='${PASSWD}'
     restart: unless-stopped
 
 networks:
