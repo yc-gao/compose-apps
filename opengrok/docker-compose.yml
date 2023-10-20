@@ -5,7 +5,7 @@ services:
     image: opengrok/docker:1.7.35
     labels:
       - "traefik.http.services.opengrok.loadbalancer.server.port=8080"
-      - "traefik.http.routers.opengrok.rule=Host(`opengrok.local.org`)"
+      - "traefik.http.routers.opengrok.rule=Host(`${DOMAIN}`)"
       - "traefik.http.routers.opengrok.entrypoints=tcp80"
       - "traefik.http.routers.opengrok.service=opengrok"
     environment:

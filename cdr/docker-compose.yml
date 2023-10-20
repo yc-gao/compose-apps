@@ -5,7 +5,7 @@ services:
     image: codercom/code-server
     labels:
       - "traefik.http.services.coder.loadbalancer.server.port=8080"
-      - "traefik.http.routers.coder.rule=Host(`coder.local.org`)"
+      - "traefik.http.routers.coder.rule=Host(`${DOMAIN}`)"
       - "traefik.http.routers.coder.entrypoints=tcp80"
       - "traefik.http.routers.coder.service=coder"
     networks:

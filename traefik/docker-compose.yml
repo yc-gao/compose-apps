@@ -6,7 +6,7 @@ services:
     command: --api.insecure=true --entrypoints.tcp80.address=:80 --entrypoints.tcp443.address=:443 --providers.docker
     labels:
       - "traefik.http.services.traefik.loadbalancer.server.port=8080"
-      - "traefik.http.routers.traefik.rule=Host(`traefik.local.org`)"
+      - "traefik.http.routers.traefik.rule=Host(`${DOMAIN}`)"
       - "traefik.http.routers.traefik.entrypoints=tcp80"
       - "traefik.http.routers.traefik.service=traefik"
     ports:
@@ -16,15 +16,6 @@ services:
       - traefik_proxy
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-    restart: unless-stopped
-
-  whoami:
-    image: traefik/whoami
-    labels:
-      - "traefik.http.routers.whoami.rule=Host(`whoami.local.org`)"
-      - "traefik.http.routers.whoami.entrypoints=tcp80"
-    networks:
-      - traefik_proxy
     restart: unless-stopped
 
 networks:

@@ -5,7 +5,7 @@ services:
     image: portainer/portainer-ce:latest
     labels:
       - "traefik.http.services.portainer.loadbalancer.server.port=9443"
-      - "traefik.http.routers.portainer.rule=Host(`portainer.local.org`)"
+      - "traefik.http.routers.portainer.rule=Host(`${DOMAIN}`)"
       - "traefik.http.routers.portainer.entrypoints=tcp443"
       - "traefik.http.routers.portainer.service=portainer"
     ports:
