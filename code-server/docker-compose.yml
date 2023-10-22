@@ -8,6 +8,13 @@ services:
       - "traefik.http.routers.coder.rule=Host(`${DOMAIN}`)"
       - "traefik.http.routers.coder.entrypoints=tcp80"
       - "traefik.http.routers.coder.service=coder"
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - PASSWORD=${PASSWD}
+      - SUDO_PASSWORD=${PASSWD}
+      - PROXY_DOMAIN=${DOMAIN}
+      - DEFAULT_WORKSPACE=${DEFAULT_WORKSPACE}
     networks:
       - traefik_proxy
     volumes:
