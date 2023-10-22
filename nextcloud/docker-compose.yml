@@ -8,9 +8,6 @@ services:
       - "traefik.http.routers.nextcloud.entrypoints=tcp80"
     environment:
       NEXTCLOUD_TRUSTED_DOMAINS: "${DOMAIN}"
-      NEXTCLOUD_ADMIN_USER: "${USER}"
-      NEXTCLOUD_ADMIN_PASSWORD: "${PASSWD}"
-      SQLITE_DATABASE: "nextcloud"
     networks:
       - traefik_proxy
     volumes:
