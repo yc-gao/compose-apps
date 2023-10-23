@@ -9,7 +9,7 @@ services:
       - "139:139"
       - "445:445"
     volumes:
-      - /mnt/sdd/smb:/mount
+      - ${SMB_DIR}:/mount
     command: -p -u "${USER};${PASSWD}" -s "nas;/mount;yes;no;no;${USER}"
     restart: unless-stopped
 
