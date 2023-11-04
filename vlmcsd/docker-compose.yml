@@ -1,0 +1,11 @@
+version: '3'
+
+services:
+  vlmcsd:
+    image: mikolatero/vlmcsd
+    labels:
+      - "traefik.enable=false"
+    ports:
+      - "1688:1688"
+    restart: unless-stopped
+
