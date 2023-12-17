@@ -1,0 +1,28 @@
+version: '3'
+
+services:
+  coder:
+    image: lscr.io/linuxserver/code-server:latest
+    labels:
+      - "traefik.http.services.coder.loadbalancer.server.port=8443"
+      - "traefik.http.routers.coder.rule=Host(`${DOMAIN}`)"
+      - "traefik.http.routers.coder.entrypoints=web"
+      - "traefik.http.routers.coder.service=coder"
+    environment:
+      - PROXY_DOMAIN=${DOMAIN}
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - PASSWORD=${PASSWORD}
+      - SUDO_PASSWORD=${PASSWORD}
+    networks:
+      - traefik_proxy
+    volumes:
+      - ./coder_data:/config
+    restart: unless-stopped
+
+networks:
+  traefik_proxy:
+    name: traefik_proxy
+    external: true
+
+
