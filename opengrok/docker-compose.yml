@@ -1,0 +1,26 @@
+version: '3'
+
+services:
+  opengrok:
+    image: opengrok/docker:1.7.35
+    labels:
+      - "traefik.http.services.opengrok.loadbalancer.server.port=8080"
+      - "traefik.http.routers.opengrok.rule=Host(`${DOMAIN}`)"
+      - "traefik.http.routers.opengrok.entrypoints=web"
+      - "traefik.http.routers.opengrok.service=opengrok"
+    environment:
+      - NOMIRROR=ON
+      - SYNC_PERIOD_MINUTES=0
+      - WORKERS=4
+    networks:
+      - traefik_proxy
+    volumes:
+      - ./opengrok_src:/opengrok/src:ro
+      - ./opengrok_data:/opengrok/data
+    restart: unless-stopped
+
+networks:
+  traefik_proxy:
+    name: traefik_proxy
+    external: true
+
