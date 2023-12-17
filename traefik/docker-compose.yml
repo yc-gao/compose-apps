@@ -3,11 +3,10 @@ version: '3'
 services:
   traefik:
     image: traefik:v2.10
-    command: --api.insecure=true --entrypoints.tcp80.address=:80 --entrypoints.tcp443.address=:443 --providers.docker
     labels:
       - "traefik.http.services.traefik.loadbalancer.server.port=8080"
       - "traefik.http.routers.traefik.rule=Host(`${DOMAIN}`)"
-      - "traefik.http.routers.traefik.entrypoints=tcp80"
+      - "traefik.http.routers.traefik.entrypoints=web"
       - "traefik.http.routers.traefik.service=traefik"
     ports:
       - "80:80"
@@ -16,6 +15,7 @@ services:
       - traefik_proxy
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
+      - ./traefik.yml:/etc/traefik/traefik.yml:ro
     restart: unless-stopped
 
 networks:
