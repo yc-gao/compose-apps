@@ -65,8 +65,10 @@ do_sync() {
     local tag="${args[1]}"
     local name="$(repo2name "$repo")"
 
+    echo "start sync ${repo} ..."
+
     if [[ -d $prefix/$name ]]; then
-        (cd $prefix/$name && git pull --rebase)
+        (cd $prefix/$name && git pull --rebase || true)
     fi
     if [[ ! -d $prefix/$name ]]; then
         mkdir -p $prefix
