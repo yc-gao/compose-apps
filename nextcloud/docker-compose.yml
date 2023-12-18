@@ -1,0 +1,32 @@
+version: '3'
+
+services:
+  nextcloud:
+    image: lscr.io/linuxserver/nextcloud:latest
+    labels:
+      - "traefik.http.routers.nextcloud.rule=Host(`${DOMAIN}`)"
+      - "traefik.http.routers.nextcloud.entrypoints=web"
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+    networks:
+      - traefik_proxy
+    volumes:
+      - ./nextcloud_data:/data
+      - ./nextcloud_config:/config
+    restart: unless-stopped
+
+networks:
+  traefik_proxy:
+    name: traefik_proxy
+    external: true
+
+# volumes:
+#   nextcloud_data:
+#   cifs_volume:
+#     driver: local
+#     driver_opts:
+#       type: cifs
+#       device: ${SMB}
+#       o: username=${SMB_USER},password=${SMB_PASSWD},uid=${PUID},gid=${PGID}
+
