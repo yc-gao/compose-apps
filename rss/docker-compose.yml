@@ -1,0 +1,22 @@
+version: '3'
+
+services:
+  rss:
+    image: lscr.io/linuxserver/freshrss:latest
+    labels:
+      - "traefik.http.routers.rss.rule=Host(`${DOMAIN}`)"
+      - "traefik.http.routers.rss.entrypoints=web"
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+    networks:
+      - traefik_proxy
+    volumes:
+      - ./rss_config:/config
+    restart: unless-stopped
+
+networks:
+  traefik_proxy:
+    name: traefik_proxy
+    external: true
+
