@@ -1,0 +1,26 @@
+serverAddr = "43.143.229.194"
+serverPort = 7000
+auth.method = "token"
+auth.token = "yinchao1@frp"
+
+[[proxies]]
+name = "p2p_ssh"
+type = "xtcp"
+secretKey = "yinchao1@ssh"
+localIP = "127.0.0.1"
+localPort = 22
+
+[[proxies]]
+name = "p2p_web"
+type = "xtcp"
+secretKey = "yinchao1@web"
+localIP = "127.0.0.1"
+localPort = 80
+
+[[proxies]]
+name = "p2p_websecure"
+type = "xtcp"
+secretKey = "yinchao1@websecure"
+localIP = "127.0.0.1"
+localPort = 443
+

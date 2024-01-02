@@ -1,0 +1,32 @@
+serverAddr = "43.143.229.194"
+serverPort = 7000
+auth.method = "token"
+auth.token = "yinchao1@frp"
+
+[[visitors]]
+name = "p2p_ssh_vistor"
+type = "xtcp"
+serverName = "p2p_ssh"
+secretKey = "yinchao1@ssh"
+bindAddr = "127.0.0.1"
+bindPort = 2222
+keepTunnelOpen = false
+
+[[visitors]]
+name = "p2p_web_vistor"
+type = "xtcp"
+serverName = "p2p_web"
+secretKey = "yinchao1@web"
+bindAddr = "127.0.0.1"
+bindPort = 80
+keepTunnelOpen = false
+
+[[visitors]]
+name = "p2p_websecure_vistor"
+type = "xtcp"
+serverName = "p2p_websecure"
+secretKey = "yinchao1@websecure"
+bindAddr = "127.0.0.1"
+bindPort = 443
+keepTunnelOpen = false
+
