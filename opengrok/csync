@@ -20,6 +20,8 @@ clst=(
     "https://github.com/jemalloc/jemalloc.git"
     "https://github.com/COVESA/vsomeip.git"
     "https://github.com/google/perfetto.git"
+    "https://github.com/abseil/abseil-cpp.git"
+    "https://github.com/facebook/folly.git"
 
     "https://github.com/llvm/llvm-project.git release/16.x"
     "https://github.com/llvm/torch-mlir.git"
