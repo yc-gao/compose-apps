@@ -1,0 +1,13 @@
+version: '3'
+
+services:
+  frp:
+    build:
+      dockerfile: frp.Dockerfile
+    command: frpc -c frpc.toml
+    working_dir: /workdir
+    network_mode: "host"
+    volumes:
+      - ./config:/workdir
+    restart: unless-stopped
+
