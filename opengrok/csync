@@ -27,6 +27,7 @@ clst=(
     "https://github.com/llvm/torch-mlir.git"
     "https://github.com/plaidml/tpp-mlir.git"
     "https://github.com/onnx/onnx-mlir.git"
+    "https://github.com/apache/tvm.git v0.14.0"
 
     "https://github.com/NVIDIA/open-gpu-kernel-modules.git"
     "https://github.com/NVIDIA/tensorflow.git"
