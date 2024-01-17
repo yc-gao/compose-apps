@@ -2,18 +2,21 @@ version: '3'
 
 services:
   nextcloud:
-    image: lscr.io/linuxserver/nextcloud:latest
+    build:
+      dockerfile: Dockerfile
     labels:
       - "traefik.http.routers.nextcloud.rule=Host(`${DOMAIN}`)"
       - "traefik.http.routers.nextcloud.entrypoints=web"
     environment:
-      - PUID=${PUID}
-      - PGID=${PGID}
+      - SQLITE_DATABASE=nextcloud
+      - NEXTCLOUD_ADMIN_USER=${USER}
+      - NEXTCLOUD_ADMIN_PASSWORD=${PASSWORD}
+      - NEXTCLOUD_TRUSTED_DOMAINS=traefik
     networks:
       - smb
       - traefik_proxy
     volumes:
-      - ./nextcloud_config:/config
+      - ./nextcloud_data:/var/www/html
     restart: unless-stopped
 
 networks:
