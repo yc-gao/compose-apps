@@ -4,10 +4,10 @@ services:
   opengrok:
     image: opengrok/docker:1.7.35
     labels:
-      - "traefik.http.services.opengrok.loadbalancer.server.port=8080"
-      - "traefik.http.routers.opengrok.rule=Host(`${DOMAIN}`)"
-      - "traefik.http.routers.opengrok.entrypoints=web"
-      - "traefik.http.routers.opengrok.service=opengrok"
+      - traefik.http.services.opengrok.loadbalancer.server.port=8080
+      - traefik.http.routers.opengrok.rule=Host(`${DOMAIN}`)
+      - traefik.http.routers.opengrok.entrypoints=web
+      - traefik.http.routers.opengrok.service=opengrok
     environment:
       - NOMIRROR=ON
       - SYNC_PERIOD_MINUTES=0

@@ -4,10 +4,10 @@ services:
   flame:
     image: pawelmalak/flame
     labels:
-      - "traefik.http.services.flame.loadbalancer.server.port=5005"
-      - "traefik.http.routers.flame.rule=Host(`${DOMAIN}`)"
-      - "traefik.http.routers.flame.entrypoints=web"
-      - "traefik.http.routers.flame.service=flame"
+      - traefik.http.services.flame.loadbalancer.server.port=5005
+      - traefik.http.routers.flame.rule=Host(`${DOMAIN}`)
+      - traefik.http.routers.flame.entrypoints=web
+      - traefik.http.routers.flame.service=flame
     environment:
       - PASSWORD=${PASSWORD}
     networks:

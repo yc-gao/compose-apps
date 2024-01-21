@@ -6,7 +6,7 @@ services:
       dockerfile: frp.Dockerfile
     command: frpc -c frpc.toml
     labels:
-      - "traefik.enable=false"
+      - traefik.enable=false
     working_dir: /workdir
     network_mode: "host"
     volumes:

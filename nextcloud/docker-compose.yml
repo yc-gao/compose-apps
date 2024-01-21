@@ -5,8 +5,8 @@ services:
     build:
       dockerfile: Dockerfile
     labels:
-      - "traefik.http.routers.nextcloud.rule=Host(`${DOMAIN}`)"
-      - "traefik.http.routers.nextcloud.entrypoints=web"
+      - traefik.http.routers.nextcloud.rule=Host(`${DOMAIN}`)
+      - traefik.http.routers.nextcloud.entrypoints=web
     environment:
       - SQLITE_DATABASE=nextcloud
       - NEXTCLOUD_ADMIN_USER=${USER}
