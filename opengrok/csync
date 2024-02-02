@@ -4,6 +4,7 @@ set -e
 prefix="opengrok_src"
 clst=(
     "https://github.com/torvalds/linux.git v5.15"
+    "https://sourceware.org/git/glibc.git release/2.38/master"
     "https://gitlab.archlinux.org/archlinux/mkinitcpio/mkinitcpio.git"
     "https://gitlab.archlinux.org/archlinux/mkinitcpio/mkinitcpio-archiso.git"
     "https://github.com/archlinux/archiso.git"
