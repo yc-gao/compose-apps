@@ -3,7 +3,7 @@ version: '3'
 services:
   frp:
     build:
-      dockerfile: frp.Dockerfile
+      context: config
     command: frpc -c frpc_visitor.toml
     labels:
       - traefik.enable=false
