@@ -4,7 +4,7 @@ services:
   rss:
     image: lscr.io/linuxserver/freshrss:latest
     labels:
-      - traefik.http.routers.rss.rule=Host(`${DOMAIN}`)
+      - traefik.http.routers.rss.rule=Host(`rss.${BASE_DOMAIN}`)
       - traefik.http.routers.rss.entrypoints=web
     environment:
       - PUID=${PUID}

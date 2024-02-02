@@ -6,7 +6,7 @@ services:
     container_name: traefik
     labels:
       - traefik.http.services.traefik.loadbalancer.server.port=8080
-      - traefik.http.routers.traefik.rule=Host(`${DOMAIN}`)
+      - traefik.http.routers.traefik.rule=Host(`traefik.${BASE_DOMAIN}`)
       - traefik.http.routers.traefik.entrypoints=web
       - traefik.http.routers.traefik.service=traefik
     ports:
