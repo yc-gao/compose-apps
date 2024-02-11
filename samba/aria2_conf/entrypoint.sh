@@ -11,7 +11,7 @@ if [[ -n "${PGID}" ]]; then
 fi
 if [[ "${UID}" != "${TUID}" ]]; then
     echo "switch from ${UID}:${GID} to ${TUID}:${TGID}"
-    chown "${TUID}:${TGID}" -R /workdir/*
+    chown "${TUID}:${TGID}" -R /workdir/Downloads
     exec gosu "${TUID}:${TGID}" "$0" "$@"
 else
     exec "$@"
