@@ -17,7 +17,6 @@ services:
       - traefik_proxy
     volumes:
       - ./nextcloud_data:/var/www/html
-      - /var/run/docker.sock:/var/run/docker.sock:ro
     restart: unless-stopped
 
 networks:
