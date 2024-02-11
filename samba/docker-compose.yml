@@ -18,3 +18,39 @@ services:
       - ./smb_data:/share
     restart: unless-stopped
 
+  aria2:
+    build:
+      context: aria2_conf
+    labels:
+      - traefik.enable=false
+    environment:
+      - PUID=1000
+      - PGID=1000
+    ports:
+      - 6800:6800
+      - 16881:16881
+      - 16882:16882
+    volumes:
+      - ./aria2_conf:/workdir/conf
+      - ./smb_data/Downloads:/workdir/Downloads
+    command: aria2c --conf-path=conf/aria2c.conf
+    restart: unless-stopped
+
+  webui:
+    image: nginx
+    labels:
+      - traefik.http.routers.aria2.rule=Host(`aria2.${BASE_DOMAIN}`)
+      - traefik.http.routers.aria2.entrypoints=web
+    networks:
+      - traefik_proxy
+    volumes:
+      - ./html:/usr/share/nginx/html
+    depends_on:
+      - aria2
+    restart: unless-stopped
+
+networks:
+  traefik_proxy:
+    name: traefik_proxy
+    external: true
+
