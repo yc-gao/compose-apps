@@ -2,7 +2,8 @@ version: '3'
 
 services:
   nextcloud:
-    image: nextcloud/all-in-one:latest
+    build:
+      dockerfile: Dockerfile
     labels:
       - traefik.http.middlewares.nextcloud.headers.hostsProxyHeaders=X-Forwarded-Host
       - traefik.http.routers.nextcloud.rule=Host(`file.${BASE_DOMAIN}`)
