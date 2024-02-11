@@ -33,7 +33,7 @@ services:
     volumes:
       - ./aria2_conf:/workdir/conf
       - ./smb_data/Downloads:/workdir/Downloads
-    command: aria2c --conf-path=conf/aria2c.conf
+    command: aria2c --conf-path=/workdir/conf/aria2c.conf
     restart: unless-stopped
 
   webui:
