@@ -24,8 +24,8 @@ services:
     labels:
       - traefik.enable=false
     environment:
-      - PUID=1000
-      - PGID=1000
+      - PUID=101
+      - PGID=101
     ports:
       - 6800:6800
       - 16881:16881
