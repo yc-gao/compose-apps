@@ -11,8 +11,6 @@ services:
       - "share;/share;yes;no;no"
     labels:
       - traefik.enable=false
-    networks:
-      - default
     ports:
       - 139:139/tcp
       - 445:445/tcp
@@ -25,8 +23,6 @@ services:
       context: aria2_conf
     labels:
       - traefik.enable=false
-    networks:
-      - default
     environment:
       - PUID=101
       - PGID=101
