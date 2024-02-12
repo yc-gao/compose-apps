@@ -23,8 +23,6 @@ services:
       context: aria2_conf
     labels:
       - traefik.enable=false
-    networks:
-      - aria2_network
     environment:
       - PUID=101
       - PGID=101
@@ -45,7 +43,6 @@ services:
       - traefik.http.middlewares.aria2-webui.headers.hostsProxyHeaders=X-Forwarded-Host
       - traefik.http.routers.aria2-webui.middlewares=aria2-webui
     networks:
-      - aria2_network
       - traefik_proxy
     volumes:
       - ./nginx_conf:/etc/nginx/conf.d
@@ -55,7 +52,6 @@ services:
     restart: unless-stopped
 
 networks:
-  aria2_network:
   traefik_proxy:
     name: traefik_proxy
     external: true
