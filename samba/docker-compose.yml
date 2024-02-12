@@ -23,8 +23,6 @@ services:
       context: aria2_conf
     labels:
       - traefik.enable=false
-    networks:
-      - samba_default
     environment:
       - PUID=101
       - PGID=101
@@ -37,7 +35,7 @@ services:
     command: aria2c --conf-path=/workdir/conf/aria2c.conf
     restart: unless-stopped
 
-  webui:
+  aria2-webui:
     image: nginx
     labels:
       - traefik.http.routers.aria2-webui.rule=Host(`aria2.${BASE_DOMAIN}`)
@@ -45,18 +43,17 @@ services:
       - traefik.http.middlewares.aria2-webui.headers.hostsProxyHeaders=X-Forwarded-Host
       - traefik.http.routers.aria2-webui.middlewares=aria2-webui
     networks:
-      - samba_default
       - traefik_proxy
     volumes:
       - ./nginx_conf:/etc/nginx/conf.d
       - ./html:/usr/share/nginx/html
+    links:
+      - aria2
     depends_on:
       - aria2
     restart: unless-stopped
 
 networks:
-  samba_default:
-    name: samba_default
   traefik_proxy:
     name: traefik_proxy
     external: true
