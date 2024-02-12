@@ -27,7 +27,6 @@ services:
       - PUID=101
       - PGID=101
     ports:
-      - 6800:6800
       - 16881:16881
       - 16882:16882
     volumes:
@@ -39,11 +38,14 @@ services:
   webui:
     image: nginx
     labels:
-      - traefik.http.routers.aria2.rule=Host(`aria2.${BASE_DOMAIN}`)
-      - traefik.http.routers.aria2.entrypoints=web
+      - traefik.http.routers.aria2-webui.rule=Host(`aria2.${BASE_DOMAIN}`)
+      - traefik.http.routers.aria2-webui.entrypoints=web
+      - traefik.http.middlewares.aria2-webui.headers.hostsProxyHeaders=X-Forwarded-Host
+      - traefik.http.routers.aria2-webui.middlewares=aria2-webui
     networks:
       - traefik_proxy
     volumes:
+      - ./nginx_conf:/etc/nginx/conf.d
       - ./html:/usr/share/nginx/html
     depends_on:
       - aria2
