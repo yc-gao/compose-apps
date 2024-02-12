@@ -44,7 +44,6 @@ services:
       - traefik.http.routers.aria2-webui.middlewares=aria2-webui
     networks:
       - traefik_proxy
-      - default
     volumes:
       - ./nginx_conf:/etc/nginx/conf.d
       - ./html:/usr/share/nginx/html
