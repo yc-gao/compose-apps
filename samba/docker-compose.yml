@@ -43,6 +43,7 @@ services:
       - traefik.http.middlewares.aria2-webui.headers.hostsProxyHeaders=X-Forwarded-Host
       - traefik.http.routers.aria2-webui.middlewares=aria2-webui
     networks:
+      - samba_default
       - traefik_proxy
     volumes:
       - ./nginx_conf:/etc/nginx/conf.d
