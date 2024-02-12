@@ -50,7 +50,7 @@ services:
       - default
       - traefik_proxy
     volumes:
-      - ./nginx_conf:/etc/nginx/conf.d
+      # - ./nginx_conf:/etc/nginx/conf.d
       # - ./html:/usr/share/nginx/html
     depends_on:
       - aria2
