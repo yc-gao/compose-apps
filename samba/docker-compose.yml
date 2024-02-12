@@ -49,7 +49,7 @@ services:
       - traefik_proxy
     volumes:
       - ./nginx_conf:/etc/nginx/conf.d
-      - ./html:/usr/share/nginx/html
+      # - ./html:/usr/share/nginx/html
     depends_on:
       - aria2
     restart: unless-stopped
