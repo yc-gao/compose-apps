@@ -1,0 +1,27 @@
+networks:
+  traefik_proxy:
+    name: traefik_proxy
+
+services:
+  traefik:
+    networks:
+      - traefik_proxy
+    ports:
+      - 80:80
+      - 443:443
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    labels:
+      - traefik.http.routers.traefik.entrypoints=web
+      - traefik.http.routers.traefik.rule=Host(`traefik.${BASE_DOMAIN}`)
+      - traefik.http.routers.traefik.service=traefik
+      - traefik.http.services.traefik.loadbalancer.server.port=8080
+    container_name: traefik
+    image: traefik:v3.7
+    command:
+      - --entryPoints.web.address=:80
+      - --entryPoints.websecure.address=:443
+      - --providers.docker
+      - --api.insecure=true
+      - --api.dashboard=true
+    restart: unless-stopped

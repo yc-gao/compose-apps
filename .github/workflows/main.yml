@@ -1,0 +1,36 @@
+name: ci
+
+on:
+  push:
+    paths:
+      - "images/**"
+    branches:
+      - master
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        image:
+          - context: images/samba
+            dockerfile: images/samba/Dockerfile
+            tag: ghcr.io/yc-gao/samba:latest
+            platforms: linux/amd64
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: docker/setup-qemu-action@v2
+      - uses: docker/setup-buildx-action@v2
+      - uses: docker/login-action@v2
+        with:
+          registry: ghcr.io
+          username: ${{ github.repository_owner }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v3
+        with:
+          context: ${{ matrix.image.context }}
+          file: ${{ matrix.image.dockerfile }}
+          tags: ${{ matrix.image.tag }}
+          platforms: ${{ matrix.image.platforms }}
+          push: true
+

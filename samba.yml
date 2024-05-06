@@ -1,0 +1,19 @@
+services:
+  samba:
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+    network_mode: 'host'
+    volumes:
+      - ${STORAGE_PATH}:/mnt/files
+    labels:
+      - traefik.enable=false
+    container_name: samba
+    image: ghcr.io/yc-gao/samba:latest
+    command:
+      - -u
+      - "${USERNAME}:${PASSWORD}"
+      - -s
+      - "files;/mnt/files;${USERNAME}"
+    restart: unless-stopped
+

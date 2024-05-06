@@ -1,0 +1,30 @@
+services:
+  metatube:
+    networks:
+      - traefik_proxy
+    labels:
+      - traefik.http.routers.metatube.entrypoints=web
+      - traefik.http.routers.metatube.rule=Host(`metatube.${BASE_DOMAIN}`)
+      - traefik.http.routers.metatube.service=metatube
+      - traefik.http.services.metatube.loadbalancer.server.port=8080
+    container_name: metatube
+    image: ghcr.io/metatube-community/metatube-server:latest
+    restart: unless-stopped
+
+  jellyfin:
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+    networks:
+      - traefik_proxy
+    volumes:
+      - ${STORAGE_PATH}/Videos:/data/Videos
+      - /dev/dri:/dev/dri
+    labels:
+      - traefik.http.routers.jellyfin.entrypoints=web
+      - traefik.http.routers.jellyfin.rule=Host(`jellyfin.${BASE_DOMAIN}`)
+      - traefik.http.routers.jellyfin.service=jellyfin
+      - traefik.http.services.jellyfin.loadbalancer.server.port=8096
+    container_name: jellyfin
+    image: lscr.io/linuxserver/jellyfin:latest
+    restart: unless-stopped
